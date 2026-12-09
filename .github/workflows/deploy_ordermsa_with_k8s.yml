@@ -6,7 +6,7 @@ on:
       - main
 
 # github 체크아웃 -> kubectl 설치 -> aws 로그인 -> 클러스터 세팅 -> ECR 로그인
-# AWS_KEY: aws_park      AWS_SECRET: aws_hana
+# AWS_KEY: iam-park      AWS_SECRET: aws_hana
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
