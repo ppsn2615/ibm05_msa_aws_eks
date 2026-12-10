@@ -38,6 +38,8 @@ spec:
             secretKeyRef:
               name: my-app-secrets
               key: DB_PW
+        - name: SPRING_CLOUD_CONFIG_ENABLED
+          value: "false"
         # 컨테이너 상태 확인 
         readinessProbe:
           httpGet:

@@ -13,7 +13,7 @@ spring:
     port: 6379
   datasource:
     driver-class-name: org.mariadb.jdbc.Driver
-    url: jdbc:mariadb://${DB_HOST}:3306/mydb
+    url: jdbc:mariadb://${DB_HOST}:3306/mydb?useSSL=true&sslMode=trust
     username: admin
     password: ${DB_PW}
   jpa:
