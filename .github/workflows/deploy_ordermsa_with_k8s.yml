@@ -6,7 +6,7 @@ on:
       - main
 
 # github 체크아웃 -> kubectl 설치 -> aws 로그인 -> 클러스터 세팅 -> ECR 로그인
-# AWS_KEY: AKIA576X~~~~~~~      AWS_SECRET: Q816rWPwC6CxRY3I~~~~~~
+# AWS_KEY: AKI~~~~~~~      AWS_SECRET: Q816r~~~~~~
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -65,35 +65,35 @@ jobs:
         run: |
           kubectl apply -f ./3.msa/member/k8s/depl_svc.yml
           kubectl rollout restart deployment member-depl -n parkhana2
-#
-#      - name: order build and push docker image to ecr
-#        env:
-#          REGISTRY: 961988371322.dkr.ecr.ap-northeast-2.amazonaws.com
-#          REPOSITORY: ordering-service
-#          IMAGE_TAG: latest
-#        run: |
-#          docker build \
-#          -t $REGISTRY/$REPOSITORY:$IMAGE_TAG \
-#          -f ./3.msa/ordering/Dockerfile ./3.msa/ordering
-#          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
-#
-#      - name: eks kubectl apply
-#        run: |
-#          kubectl apply -f ./3.msa/ordering/k8s/depl_svc.yml
-#          kubectl rollout restart deployment ordering-depl -n parkhana2
-#
-#      - name: product build and push docker image to ecr
-#        env:
-#          REGISTRY: 961988371322.dkr.ecr.ap-northeast-2.amazonaws.com
-#          REPOSITORY: product-service
-#          IMAGE_TAG: latest
-#        run: |
-#          docker build \
-#          -t $REGISTRY/$REPOSITORY:$IMAGE_TAG \
-#          -f ./3.msa/product/Dockerfile ./3.msa/product
-#          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
-#
-#      - name: eks kubectl apply
-#        run: |
-#          kubectl apply -f ./3.msa/product/k8s/depl_svc.yml
-#          kubectl rollout restart deployment product-depl -n parkhana2
+
+      - name: order build and push docker image to ecr
+        env:
+          REGISTRY: 961988371322.dkr.ecr.ap-northeast-2.amazonaws.com
+          REPOSITORY: ordering-service
+          IMAGE_TAG: latest
+        run: |
+          docker build \
+          -t $REGISTRY/$REPOSITORY:$IMAGE_TAG \
+          -f ./3.msa/ordering/Dockerfile ./3.msa/ordering
+          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+
+      - name: eks kubectl apply
+        run: |
+          kubectl apply -f ./3.msa/ordering/k8s/depl_svc.yml
+          kubectl rollout restart deployment ordering-depl -n parkhana2
+
+      - name: product build and push docker image to ecr
+        env:
+          REGISTRY: 961988371322.dkr.ecr.ap-northeast-2.amazonaws.com
+          REPOSITORY: product-service
+          IMAGE_TAG: latest
+        run: |
+          docker build \
+          -t $REGISTRY/$REPOSITORY:$IMAGE_TAG \
+          -f ./3.msa/product/Dockerfile ./3.msa/product
+          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+
+      - name: eks kubectl apply
+        run: |
+          kubectl apply -f ./3.msa/product/k8s/depl_svc.yml
+          kubectl rollout restart deployment product-depl -n parkhana2
