@@ -44,9 +44,10 @@ spec:
           value: "rabbitmq-service"
         # 컨테이너 상태 확인 
         readinessProbe:
-          httpGet:
+          #httpGet:
             # healthcheck 경로
-            path: /health
+            # path: /health
+          tcpSocket:
             port: 8081
           # 컨테이너 시작 후 지연
           initialDelaySeconds: 10
