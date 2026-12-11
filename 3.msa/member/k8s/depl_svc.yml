@@ -17,7 +17,7 @@ spec:
       - name: member-container
         image: 961988371322.dkr.ecr.ap-northeast-2.amazonaws.com/member-service:latest
         ports:
-        - containerPort: 8080
+        - containerPort: 8081
         resources:
         # 컨테이너가 사용할수 있는 리소스의 최대치
           limits:
@@ -40,12 +40,14 @@ spec:
               key: DB_PW
         - name: SPRING_CLOUD_CONFIG_ENABLED
           value: "false"
+        - name: SPRING_RABBITMQ_HOST
+          value: "rabbitmq-service"
         # 컨테이너 상태 확인 
         readinessProbe:
           httpGet:
             # healthcheck 경로
             path: /health
-            port: 8080
+            port: 8081
           # 컨테이너 시작 후 지연
           initialDelaySeconds: 10
           # 확인 반복 주기
@@ -61,6 +63,6 @@ spec:
   type: ClusterIP
   ports:
   - port: 80
-    targetPort: 8080
+    targetPort: 8081
   selector:
     app: member
