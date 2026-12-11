@@ -40,8 +40,8 @@ spec:
               key: DB_PW
         - name: SPRING_CLOUD_CONFIG_ENABLED
           value: "false"
-        - name: SPRING_RABBITMQ_HOST
-          value: "rabbitmq-service"
+#        - name: SPRING_RABBITMQ_HOST
+#          value: "rabbitmq-service"
         # 컨테이너 상태 확인
         readinessProbe:
           #httpGet:
